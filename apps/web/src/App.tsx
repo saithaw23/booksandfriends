@@ -52,8 +52,12 @@ function ProtectedLayout() {
           <NavLink to="/home">Home</NavLink>
           <NavLink to="/profile">Profile</NavLink>
         </nav>
-        <button className="avatar-button" onClick={signOut} title="Sign out" aria-label="Sign out">
-          {profile.avatar_url ? <img src={profile.avatar_url} alt="" /> : initials(profile.display_name)}
+        <button className="signout-icon-button" onClick={signOut} title="Sign out" aria-label="Sign out">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M10 17l5-5-5-5" />
+            <path d="M15 12H3" />
+            <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+          </svg>
         </button>
       </header>
       <main className="main-content">

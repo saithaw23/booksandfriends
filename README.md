@@ -7,7 +7,6 @@ Books & Friends is a shared reading app where people create one-book sessions, t
 - `apps/web/` — responsive React, TypeScript, and Vite web app.
 - `supabase/` — database migrations, access policies, and backend functions.
 - `SPEC.md` — product requirements and current implementation context.
-- `apps/mobile/` — planned Expo app; not implemented yet.
 
 ## Get started
 

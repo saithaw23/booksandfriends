@@ -2,7 +2,7 @@
 
 Books & Friends helps people read a book together. Members create one-book reading sessions, track chapter progress, and discuss the book in a shared thread with emoji reactions.
 
-This repository currently contains the responsive web app and its Supabase database migrations. The mobile app is planned for a later phase.
+This directory contains the responsive web app and its Supabase database migrations. The product is currently delivered as a web application.
 
 ## Tech stack
 

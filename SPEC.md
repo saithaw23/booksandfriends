@@ -4,24 +4,19 @@
 
 Books & Friends is a place where anyone can register, start a reading session for a single book, and read it together. A member creates a session with a title, an author, and an ordered list of chapter titles. Other members join, mark chapters complete, set the chapter they are reading now, and talk in one flat thread. They can react to comments with any emoji, including more than one emoji on the same comment. (each person  can only give one emoji per comment!)
 
-v1 is a web app and a mobile app on one Supabase backend. There is no search and no notification system.
+v1 is a responsive web app on one Supabase backend. There is no mobile app, search, or notification system.
 
 ## Products
 
 | Surface | Stack |
 | --- | --- |
 | Web app | Vite + React + TypeScript (current implementation) |
-| Mobile app | Expo (React Native, planned) |
 | Backend | Supabase (Auth, Postgres, Storage, Realtime) |
-
-Both clients will talk to the same Supabase project and follow the same product rules. A shared package for types and small client helpers is planned.
 
 Suggested repo layout:
 
 ```text
 apps/web/          Vite + React
-apps/mobile/       Expo (planned)
-packages/shared/   Types and shared client helpers (planned)
 supabase/          Migrations, RLS policies, database functions
 ```
 
@@ -31,7 +26,7 @@ supabase/          Migrations, RLS policies, database functions
 - A member can create a one-book reading session and choose public or private.
 - Members of a session can record chapter progress and see everyone else’s progress as bars.
 - Members of a session can discuss the book in one flat thread and react with emoji.
-- The same behavior exists on web and mobile.
+- The complete behavior is delivered through the web app.
 
 ## Non-goals for v1
 
@@ -174,7 +169,7 @@ Reactions attach to comments. A member can put more than one emoji on the same c
 
 ## Screens
 
-Web and mobile share this map.
+The web app uses this screen map.
 
 | Screen | Purpose |
 | --- | --- |
@@ -300,7 +295,6 @@ Chapter replacement (add, rename, reorder, delete) runs in one transaction so pr
 ## Client behavior
 
 - The current web implementation uses React, TypeScript, Vite, React Router, and the Supabase browser client. This is the chosen implementation in place of the initial Next.js recommendation above. Routes mirror the screens above.
-- The mobile app is planned for a later phase and will use Expo Router and the Supabase client, with secure storage for the session.
 - Avatar upload goes to a public Storage bucket path scoped by user id. The profile stores the resulting URL.
 - Forms validate the limits in this spec before sending.
 - Failed requests show an inline error. The apps do not retry in the background and do not queue offline writes in v1.
@@ -315,8 +309,8 @@ Chapter replacement (add, rename, reorder, delete) runs in one transaction so pr
 5. A member can create a private session, open it from My sessions, and join it from a second account only through the invite link. The private session does not appear on the other account’s public list.
 6. Session members can post, edit, and delete their own comments in one flat thread. They can add several different emoji to one comment and remove an emoji by selecting it again.
 7. A non-host member can leave a session. The host can edit title, author, chapters, and visibility, and can delete the session. The host cannot delete another member’s comment.
-8. Neither app offers search or notifications.
-9. The web app and the mobile app both complete criteria 1–8 against the same Supabase project.
+8. The web app offers no search or notifications.
+9. The web app completes criteria 1–8 against the same Supabase project.
 
 ## Current implementation and Supabase setup
 
@@ -324,7 +318,7 @@ This section records the setup currently used by the project. Product behavior a
 
 ### Web app
 
-- The current web client is React + TypeScript + Vite. Mobile development is deferred.
+- The current client is React + TypeScript + Vite. There is no mobile implementation in v1.
 - The client uses `@supabase/supabase-js` v2.
 - Local configuration uses `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `apps/web/.env.local`. That file is ignored by Git. Never put a Supabase secret or `service_role` key in browser code or committed files.
 - The current Supabase project URL is `https://utswoeexoksqltpiwdfv.supabase.co`.
